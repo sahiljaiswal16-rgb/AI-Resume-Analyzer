@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="result-page">
+
+    <main class="container result-container">
+
+<h1 class="history-title">
+    Resume Analysis History
+</h1>
+        <p class="subtitle">
+            View and manage your previously analyzed resumes.
+        </p>
+
+        {% if history %}
+
+            <section class="card">
+
+                <div class="stats">
+                    <div class="stat">
+                        <h3>{{ history|length }}</h3>
+                        <p>Total Analyses</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="card">
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Resume Filename</th>
+                            <th>Match Score</th>
+                            <th>Analysis Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in history %}
+
+                        <tr>
+
+                            <td>{{ item.id }}</td>
+
+                            <td>{{ item.filename }}</td>
+
+                            <td>{{ item.match_score }}%</td>
+
+                            <td>{{ item.created_at }}</td>
+
+                            <td>
+
+                                <form
+                                    action="{{ url_for('delete_analysis_route', analysis_id=item.id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Delete this analysis from history?');">
+
+                                    <button type="submit"
+                                            class="button">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        {% else %}
+
+            <section class="card">
+
+                <h2>No Analysis History</h2>
+
+                <p>
+                    No saved resume analyses found.
+                </p>
+
+            </section>
+
+        {% endif %}
+
+        <div class="result-actions">
+
+            <a href="{{ url_for('home') }}" class="button">
+                Back to Home
+            </a>
+
+            <a href="{{ url_for('dashboard') }}" class="button">
+                View Dashboard
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="home-page">
+
+    <main class="container home-container">
+
+        <section class="card home-card">
+
+            <div class="home-header">
+
+                <h1>AI Resume Analyzer</h1>
+
+                <p class="subtitle">
+                    Analyze your resume, identify skill gaps,
+                    and improve your job readiness.
+                </p>
+
+            </div>
+
+            {% if error_message %}
+
+                <div class="error-message" role="alert">
+                    {{ error_message }}
+                </div>
+
+            {% endif %}
+
+            <!-- Resume Analysis Form -->
+
+            <form action="/extract"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="form-group">
+
+                    <label for="resume">
+                        Upload Your Resume (PDF)
+                    </label>
+
+                    <input
+                        type="file"
+                        id="resume"
+                        name="resume"
+                        accept=".pdf,application/pdf"
+                        required
+                    >
+
+                    <small>
+                        Upload a text-based PDF file (maximum 5 MB).
+                    </small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="job_description">
+                        Job Description
+                    </label>
+
+                    <textarea
+                        id="job_description"
+                        name="job_description"
+                        placeholder="Paste the complete job description here..."
+                        required
+                    ></textarea>
+
+                </div>
+
+                <button type="submit" class="analyze-button">
+                    Analyze Resume
+                </button>
+
+            </form>
+
+            <!-- Navigation Links -->
+
+            <div class="home-navigation">
+
+                <a href="{{ url_for('analysis_history') }}"
+                   class="button history-button">
+                    View Analysis History
+                </a>
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="button history-button">
+                    Open Dashboard
+                </a>
+
+            </div>
+
+           
+
+        </section>
+
+    </main>
+
+</body>
+</html>

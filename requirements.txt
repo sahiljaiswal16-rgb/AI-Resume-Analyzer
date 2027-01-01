@@ -1,0 +1,6 @@
+Flask
+PyMuPDF
+SQLAlchemy
+PyMySQL
+python-dotenv
+reportlab

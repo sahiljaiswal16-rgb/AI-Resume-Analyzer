@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analyzer Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="result-page">
+
+    <div class="container result-container">
+
+        <!-- Dashboard Header -->
+
+        <div class="result-header">
+            <h1>Resume Analyzer Dashboard</h1>
+
+            <p class="subtitle">
+                Overview of your resume analysis performance.
+            </p>
+        </div>
+
+        <!-- Dashboard Statistics -->
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>Total Resumes</h3>
+                <p>{{ stats.total_resumes }}</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Average Score</h3>
+                <p>{{ stats.average_score }}%</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Highest Score</h3>
+                <p>{{ stats.highest_score }}%</p>
+            </div>
+
+        </div>
+
+        <!-- Overall Performance -->
+
+        <div class="dashboard-card performance-card">
+
+            <h3>Overall Performance</h3>
+
+            <p>{{ performance }}</p>
+
+            <span>
+                Based on your average resume match score.
+            </span>
+
+        </div>
+
+        <!-- Score Distribution Chart -->
+
+        <div class="dashboard-section">
+
+            <h2>Resume Match Score Distribution</h2>
+
+            <div class="dashboard-card chart-card">
+
+                <canvas id="scoreChart"></canvas>
+
+                <div id="score-chart-data"
+                     data-low="{{ distribution.low }}"
+                     data-moderate="{{ distribution.moderate }}"
+                     data-high="{{ distribution.high }}">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Recent Analyses -->
+
+        <div class="dashboard-section">
+
+            <h2>Recent Analyses</h2>
+
+            {% if history %}
+
+            <div class="table-wrapper">
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>Resume Filename</th>
+                            <th>Match Score</th>
+                            <th>Analysis Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in history %}
+
+                        <tr>
+
+                            <td>{{ item.filename }}</td>
+
+                            <td>
+
+                                <div class="dashboard-score">
+
+                                    <span>
+                                        {{ item.match_score }}%
+                                    </span>
+
+                                    <div class="dashboard-progress">
+
+                                        <div class="dashboard-progress-bar"style="width: {{ item.match_score }}%;">
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <td>{{ item.created_at }}</td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <p>No recent analyses found.</p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Navigation Buttons -->
+
+        <div class="dashboard-buttons">
+
+            <a href="{{ url_for('analysis_history') }}"
+               class="button">
+                View All History
+            </a>
+
+            <a href="{{ url_for('home') }}"
+               class="button">
+                Analyze Another Resume
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Chart JavaScript -->
+
+    <script>
+
+        const dataElement =
+            document.getElementById("score-chart-data");
+
+        const distribution = {
+            low: Number(dataElement.dataset.low),
+            moderate: Number(dataElement.dataset.moderate),
+            high: Number(dataElement.dataset.high)
+        };
+
+        const ctx = document.getElementById("scoreChart");
+
+        new Chart(ctx, {
+
+            type: "bar",
+
+            data: {
+
+                labels: [
+                    "Low (0-40%)",
+                    "Moderate (41-70%)",
+                    "High (71-100%)"
+                ],
+
+                datasets: [{
+
+                    label: "Number of Resumes",
+
+                    data: [
+                        distribution.low,
+                        distribution.moderate,
+                        distribution.high
+                    ],
+
+                    backgroundColor: [
+                        "#ef4444",
+                        "#f59e0b",
+                        "#22c55e"
+                    ],
+
+                    borderRadius: 6
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: true,
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        ticks: {
+                            precision: 0
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

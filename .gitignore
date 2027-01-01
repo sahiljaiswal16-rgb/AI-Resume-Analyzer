@@ -1,0 +1,22 @@
+
+# Environment
+venv/
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Editor settings
+.vscode/
+
+# Generated files
+uploads/*
+!uploads/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Downloaded reports
+download-report

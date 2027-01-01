@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis Report</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="result-page">
+
+    <main class="container result-container">
+
+        <!-- Header -->
+
+        <header class="result-header">
+
+            <h1>Resume Analysis Report</h1>
+
+            <p class="resume-name">
+                Resume: <strong>{{ filename }}</strong>
+            </p>
+
+        </header>
+
+
+        <!-- Match Score -->
+
+        <section class="card score-card">
+
+            <h2>Resume Match Score</h2>
+
+            <div class="score">
+                {{ score }}%
+            </div>
+
+            <div class="progress-bar"style="width: {{ score }}%;">
+            </div>
+
+            <p class="analysis-message">
+                {{ analysis_message }}
+            </p>
+
+        </section>
+
+
+        <!-- Analysis Summary -->
+
+        <section class="card">
+
+            <h2>Analysis Summary</h2>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <h3>{{ total_required }}</h3>
+                    <p>Required Skills</p>
+                </div>
+
+                <div class="stat">
+                    <h3>{{ total_matched }}</h3>
+                    <p>Matched Skills</p>
+                </div>
+
+                <div class="stat">
+                    <h3>{{ total_missing }}</h3>
+                    <p>Missing Skills</p>
+                </div>
+
+            </div>
+
+            <div class="coverage">
+                Skill Coverage: {{ skill_coverage }}%
+            </div>
+
+        </section>
+
+
+        <!-- Skills Section -->
+
+        <div class="result-grid">
+
+            <!-- Matched Skills -->
+
+            <section class="card">
+
+                <h2 class="matched">Matched Skills</h2>
+
+                {% if matched_skills %}
+
+                    <ul>
+                        {% for skill in matched_skills %}
+                            <li>{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+
+                {% else %}
+
+                    <p>No matching skills found.</p>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- Missing Skills -->
+
+            <section class="card">
+
+                <h2 class="missing">Missing Skills</h2>
+
+                {% if missing_skills %}
+
+                    <ul>
+                        {% for skill in missing_skills %}
+                            <li>{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+
+                {% else %}
+
+                    <p>No missing skills detected.</p>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+
+        <!-- Resume Strengths -->
+
+        <section class="card">
+
+            <h2>Resume Strengths</h2>
+
+            {% if strengths %}
+
+                <ul>
+                    {% for strength in strengths %}
+                        <li>{{ strength }}</li>
+                    {% endfor %}
+                </ul>
+
+            {% else %}
+
+                <p>No matching strengths identified.</p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Recommendations -->
+
+        <section class="card">
+
+            <h2>Skill Gap Recommendations</h2>
+
+            {% if recommendations %}
+
+                <ul>
+                    {% for recommendation in recommendations %}
+                        <li>{{ recommendation }}</li>
+                    {% endfor %}
+                </ul>
+
+            {% else %}
+
+                <p>
+                    No skill gaps found.
+                    You matched all detected required skills!
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- All Required Skills -->
+
+        <section class="card">
+
+            <h2>All Required Skills</h2>
+
+            {% if required_skills %}
+
+                <ul>
+                    {% for skill in required_skills %}
+                        <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+
+            {% else %}
+
+                <p>
+                    No supported skills were detected
+                    in the job description.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Action Buttons -->
+
+        <div class="result-actions">
+
+            <a href="{{ url_for('home') }}" class="button">
+                Analyze Another Resume
+            </a>
+
+            <a href="{{ url_for('download_report') }}" class="button">
+                Download PDF Report
+            </a>
+
+            <a href="{{ url_for('dashboard') }}" class="button">
+                View Dashboard
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
